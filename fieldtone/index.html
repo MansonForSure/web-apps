@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="A private, on-device photo workbench. Take a photo, experiment with four film stocks, and export the result without uploading your image.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Fieldtone — Photo workbench</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7.5h4l1.7-3h6.6l1.7 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 6h6l2 2h10v3H6l-3.5 8zM3 19h16l3-8H6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 5.5c-3-1.8-6.2-2-9-1v14c2.8-1.1 6-.9 9 1.1 3-2 6.2-2.2 9-1.1v-14c-2.8-1-6-.8-9 1zM12 5.5v14"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v2"/></symbol>
+  <symbol id="split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 3v18"/></symbol>
+  <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 7v5h5M4.4 11.5a8 8 0 111.9 7.5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="slide" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+</svg>
+<header class="top"><div class="wrap bar"><a class="brand" href="./" aria-label="Fieldtone home"><img src="./assets/mark.svg" alt="" width="33" height="33"><span>Fieldtone</span></a><span class="brand-sub mono">PHOTO LAB</span><div class="spacer"></div><span class="private"><span class="dot"></span>On-device</span><button class="guide-btn" id="guideOpen"><svg><use href="#book"/></svg><span>Field guide</span></button></div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="pageTitle"><div><div class="eyebrow"><i></i> DIGITAL DARKROOM <span>/</span> NO. 01</div><h1 id="pageTitle">Photo workbench<span>.</span></h1><p>Capture a frame, choose a film stock, and develop it on your device.</p></div><div class="source-actions"><button class="btn dark" id="take"><svg><use href="#camera"/></svg>Take photo</button><button class="btn outline" id="open"><svg><use href="#folder"/></svg>Open image</button></div></section>
+  <input type="file" id="cameraFile" accept="image/*" capture="environment" hidden><input type="file" id="libraryFile" accept="image/*" hidden>
+  <noscript>This lab needs JavaScript enabled to edit photos locally.</noscript>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+  <div class="bench">
+    <section class="print" aria-label="Photo comparison">
+      <div class="sectionbar"><h2 class="section-label"><b>01</b><span>Contact print</span></h2><button id="view" class="view-btn" aria-pressed="true" title="Toggle original/edited comparison"><svg><use href="#split"/></svg><span>Split view</span></button></div>
+      <div class="mount"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="stage" id="stage" style="--split:50%">
+        <div class="image-plane" id="imagePlane"><img id="original" src="./assets/pacific-coast.jpg" alt="Original sample of a rugged Pacific coastline" draggable="false"><div class="edited" id="edited"></div></div>
+        <span class="flag left">Original</span><span class="flag right">Edited</span><div class="seam"><span><svg><use href="#slide"/></svg></span></div>
+        <input id="divider" class="divider" type="range" min="0" max="100" value="50" aria-label="Original and edited comparison divider" aria-valuetext="50 percent original">
+      </div></div>
+      <div class="caption"><div><span class="plate mono" id="plate">PLATE 001</span><span class="caption-name" id="imageName">Pacific coast</span></div><span class="size mono" id="dimensions">— PX</span></div>
+      <div class="print-foot"><span class="sample-label" id="sourceLabel"><i></i> Sample frame</span><span class="drag-note" id="compareHint"><svg><use href="#slide"/></svg>Drag to compare</span></div>
+    </section>
+    <section class="controls" aria-label="Development controls"><div class="sectionbar"><h2 class="section-label"><b>02</b><span>Development</span></h2><button id="reset" class="icon-btn" aria-label="Reset film stock and intensity" title="Reset adjustments"><svg><use href="#icon-reset"/></svg></button></div>
+      <div class="control-body"><div class="control-title"><h3>Film stock</h3><span class="tiny" id="stockCount">01 / 04</span></div>
+        <div class="stocks" role="group" aria-label="Film stock">
+          <button class="stock field" data-stock="field" aria-pressed="true"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Field</span></button>
+          <button class="stock chrome" data-stock="chrome" aria-pressed="false"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Chrome</span></button>
+          <button class="stock mono-stock" data-stock="mono" aria-pressed="false"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Mono</span></button>
+          <button class="stock fade" data-stock="fade" aria-pressed="false"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Fade</span></button>
+        </div>
+        <p class="stock-desc" id="stockDesc">Warm earth tones and soft, muted greens.</p>
+        <div class="intensity"><div class="control-title"><label for="strength">Intensity</label><output for="strength" id="amount">75%</output></div><input type="range" id="strength" min="0" max="100" value="75" style="--fill:75%"><div class="ruler"></div><div class="ticks"><span>0</span><span>50</span><span>100</span></div></div>
+        <button class="btn dark export" id="save" disabled><svg><use href="#down"/></svg>Export image<span>PNG</span></button>
+      </div>
+    </section>
+  </div>
+  <footer class="statusbar"><span><svg><use href="#chip"/></svg><span class="stat-key">Processor</span><b id="processor">Starting…</b></span><span class="footer-privacy"><svg><use href="#lock"/></svg>No photo uploads</span><span class="edition">FIELD INSTRUMENTS <i>/</i> FT–01</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="dialoghead"><span class="eyebrow">FIELDTONE / MANUAL</span><button class="icon-btn" id="guideClose" aria-label="Close field guide"><svg><use href="#cross"/></svg></button></div><h2 id="guideTitle">Field guide.</h2><h3>Capture a frame</h3><p>On a phone, <strong>Take photo</strong> asks the browser for the rear camera. Some browsers show a file picker instead. <strong>Open image</strong> lets you select a photo from your library.</p><h3>Develop and compare</h3><p>Pick a film stock and adjust its intensity. Drag the divider to compare; tap <strong>Split view</strong> to see the whole edit. Export always saves the edited frame, not the comparison.</p><h3>Where the pixels go</h3><p>The site serves only the app files. A WebGL shader processes the pixels in your browser, or JavaScript on the CPU does the work if WebGL is unavailable. A WebGL label identifies the API, not proof of a physical GPU.</p><p>Frames are fitted to a maximum of 2,048 pixels on the long edge. Export creates a local PNG; your original file is never changed. Reloading the page clears your edit.</p></dialog>
+</body></html>
