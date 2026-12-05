@@ -9,3 +9,11 @@ The image is decoded in browser memory and resized proportionally to a maximum l
 The bundled Pacific coast frame is an AI-generated demonstration image, not a photo captured on a test device. The film-stock buttons use illustrative thumbnail previews. IBM Plex Sans and IBM Plex Mono are self-hosted; SIL Open Font Licenses accompany their files.
 
 API references: [MDN WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) · [MDN HTML capture](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture).
+
+## AI portrait cutout
+
+Open [Portrait cutout](https://mansonforsure.github.io/web-apps/fieldtone/#cutout), or switch from **Film lab**. From the untouched coastal sample, the tool loads a fictional, AI-generated sample portrait and processes it with the actual model; no mask is precomputed. A camera or library frame already opened in the editor is retained. The mask is reused when changing the background, so recoloring does not require another prediction.
+
+[BodyPix](https://blog.tensorflow.org/2019/11/updated-bodypix-2.html) is a pretrained neural network that distinguishes people from their surroundings. Fieldtone first tries TensorFlow.js WebGL inference and falls back to local CPU inference. The model and runtime are served as static assets from the same GitHub Pages folder and load only when you use this tool. There is no inference API, no photo upload, and no server processing. The UI identifies the inference backend actually selected, not guaranteed physical hardware. The AI entry point, runtime, and packed weights total 2.53 MB before HTTP compression; they are not loaded by Film lab. The first cutout may take longer while assets load and shaders compile.
+
+Transparent exports use real PNG alpha; the checkerboard is for preview only. Paper, Sage and Ink are optional opaque matte exports. Use a close, well-lit portrait: distant people, flyaway hair, thin limbs and cluttered scenes can produce imperfect edges. This tool is not designed to remove the backgrounds of products or animals. See the `ai/` folder for model and dependency notices.

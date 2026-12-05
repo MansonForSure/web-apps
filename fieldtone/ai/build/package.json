@@ -1,0 +1,20 @@
+{
+  "name": "fieldtone-on-device-segmentation-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "download-model": "node download-model.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@tensorflow-models/body-pix": "2.2.1",
+    "@tensorflow/tfjs-core": "4.22.0",
+    "@tensorflow/tfjs-converter": "4.22.0",
+    "@tensorflow/tfjs-backend-cpu": "4.22.0",
+    "@tensorflow/tfjs-backend-webgl": "4.22.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

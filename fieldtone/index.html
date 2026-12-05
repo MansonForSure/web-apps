@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e9">
-  <meta name="description" content="A private, on-device photo workbench. Take a photo, experiment with four film stocks, and export the result without uploading your image.">
+  <meta name="description" content="A private, on-device photo workbench. Take a photo, remove a portrait background with AI or try four film stocks, and export the result without uploading your image.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Fieldtone — Photo workbench</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -13,6 +13,7 @@
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cut-icon" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="10" r="3"/><path d="M6.8 17.5c.4-2.3 2.4-4 5.2-4s4.8 1.7 5.2 4"/></symbol>
   <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7.5h4l1.7-3h6.6l1.7 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 6h6l2 2h10v3H6l-3.5 8zM3 19h16l3-8H6"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 5.5c-3-1.8-6.2-2-9-1v14c2.8-1.1 6-.9 9 1.1 3-2 6.2-2.2 9-1.1v-14c-2.8-1-6-.8-9 1zM12 5.5v14"/></symbol>
@@ -27,10 +28,11 @@
 </svg>
 <header class="top"><div class="wrap bar"><a class="brand" href="./" aria-label="Fieldtone home"><img src="./assets/mark.svg" alt="" width="33" height="33"><span>Fieldtone</span></a><span class="brand-sub mono">PHOTO LAB</span><div class="spacer"></div><span class="private"><span class="dot"></span>On-device</span><button class="guide-btn" id="guideOpen"><svg><use href="#book"/></svg><span>Field guide</span></button></div></header>
 <main class="wrap">
-  <section class="intro" aria-labelledby="pageTitle"><div><div class="eyebrow"><i></i> DIGITAL DARKROOM <span>/</span> NO. 01</div><h1 id="pageTitle">Photo workbench<span>.</span></h1><p>Capture a frame, choose a film stock, and develop it on your device.</p></div><div class="source-actions"><button class="btn dark" id="take"><svg><use href="#camera"/></svg>Take photo</button><button class="btn outline" id="open"><svg><use href="#folder"/></svg>Open image</button></div></section>
+  <section class="intro" aria-labelledby="pageTitle"><div><div class="eyebrow"><i></i> DIGITAL DARKROOM <span>/</span> NO. 01</div><h1 id="pageTitle">Photo workbench<span>.</span></h1><p>Develop a frame with film stocks or cut out a portrait with on-device AI.</p></div><div class="source-actions"><button class="btn dark" id="take"><svg><use href="#camera"/></svg>Take photo</button><button class="btn outline" id="open"><svg><use href="#folder"/></svg>Open image</button></div></section>
   <input type="file" id="cameraFile" accept="image/*" capture="environment" hidden><input type="file" id="libraryFile" accept="image/*" hidden>
   <noscript>This lab needs JavaScript enabled to edit photos locally.</noscript>
   <div id="message" role="status" aria-live="polite" hidden></div>
+  <nav class="toolswitch" aria-label="Workbench tool"><span class="mode-label">WORKBENCH TOOL</span><div class="modebuttons"><button id="modeFilm" type="button" aria-pressed="true"><svg><use href="#split"/></svg>Film lab</button><button id="modeCutout" type="button" aria-pressed="false"><svg><use href="#cut-icon"/></svg>Portrait cutout <small>AI</small></button></div></nav>
   <div class="bench">
     <section class="print" aria-label="Photo comparison">
       <div class="sectionbar"><h2 class="section-label"><b>01</b><span>Contact print</span></h2><button id="view" class="view-btn" aria-pressed="true" title="Toggle original/edited comparison"><svg><use href="#split"/></svg><span>Split view</span></button></div>
@@ -40,10 +42,10 @@
         <input id="divider" class="divider" type="range" min="0" max="100" value="50" aria-label="Original and edited comparison divider" aria-valuetext="50 percent original">
       </div></div>
       <div class="caption"><div><span class="plate mono" id="plate">PLATE 001</span><span class="caption-name" id="imageName">Pacific coast</span></div><span class="size mono" id="dimensions">— PX</span></div>
-      <div class="print-foot"><span class="sample-label" id="sourceLabel"><i></i> Sample frame</span><span class="drag-note" id="compareHint"><svg><use href="#slide"/></svg>Drag to compare</span></div>
+      <div class="print-foot"><span class="sample-label" id="sourceLabel"><i></i> Sample frame</span><span class="ai-frame-status" id="frameStatus" hidden></span><span class="drag-note" id="compareHint"><svg><use href="#slide"/></svg>Drag to compare</span></div>
     </section>
-    <section class="controls" aria-label="Development controls"><div class="sectionbar"><h2 class="section-label"><b>02</b><span>Development</span></h2><button id="reset" class="icon-btn" aria-label="Reset film stock and intensity" title="Reset adjustments"><svg><use href="#icon-reset"/></svg></button></div>
-      <div class="control-body"><div class="control-title"><h3>Film stock</h3><span class="tiny" id="stockCount">01 / 04</span></div>
+    <section class="controls" aria-label="Development controls"><div class="sectionbar"><h2 class="section-label"><b>02</b><span id="panelTitle">Development</span></h2><button id="reset" class="icon-btn" aria-label="Reset film stock and intensity" title="Reset adjustments"><svg><use href="#icon-reset"/></svg></button></div>
+      <div class="control-body"><div id="filmPanel"><div class="control-title"><h3>Film stock</h3><span class="tiny" id="stockCount">01 / 04</span></div>
         <div class="stocks" role="group" aria-label="Film stock">
           <button class="stock field" data-stock="field" aria-pressed="true"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Field</span></button>
           <button class="stock chrome" data-stock="chrome" aria-pressed="false"><span class="thumb"><img src="./assets/coast-thumb.jpg" alt=""><span class="tick"><svg><use href="#check"/></svg></span></span><span class="stockname">Chrome</span></button>
@@ -52,11 +54,24 @@
         </div>
         <p class="stock-desc" id="stockDesc">Warm earth tones and soft, muted greens.</p>
         <div class="intensity"><div class="control-title"><label for="strength">Intensity</label><output for="strength" id="amount">75%</output></div><input type="range" id="strength" min="0" max="100" value="75" style="--fill:75%"><div class="ruler"></div><div class="ticks"><span>0</span><span>50</span><span>100</span></div></div>
-        <button class="btn dark export" id="save" disabled><svg><use href="#down"/></svg>Export image<span>PNG</span></button>
+        </div>
+        <div id="cutPanel" hidden>
+          <div class="ai-kicker"><i></i> MODEL STUDY / 01</div>
+          <h3 class="ai-title">Portrait cutout<span>.</span></h3>
+          <p class="ai-intro">Keep the person. Change the background.</p>
+          <div class="ai-readout" id="aiReadout" data-phase="idle"><span class="indicator" aria-hidden="true"></span><div><strong id="cutoutStatus" role="status" aria-live="polite">Waiting for a frame.</strong><span id="aiDetail">On-device person segmentation</span></div></div>
+          <div class="control-title"><h3>Background</h3><span class="tiny">MATTE</span></div>
+          <div class="mattes" role="group" aria-label="Cutout background">
+            <button data-backdrop="clear" aria-pressed="true"><i></i>Transparent</button><button data-backdrop="paper" aria-pressed="false"><i></i>Paper</button><button data-backdrop="sage" aria-pressed="false"><i></i>Sage</button><button data-backdrop="ink" aria-pressed="false"><i></i>Ink</button>
+          </div>
+          <p class="stock-desc" id="matteHelp">The checkerboard is a preview. Your PNG keeps its transparency.</p>
+          <div class="ai-actions"><button type="button" id="trySample">Try sample portrait</button><button id="retryAI" type="button" hidden>Retry AI</button></div>
+        </div>
+        <button class="btn dark export" id="save" disabled><svg><use href="#down"/></svg><span id="saveText">Export image</span><span class="format">PNG</span></button>
       </div>
     </section>
   </div>
   <footer class="statusbar"><span><svg><use href="#chip"/></svg><span class="stat-key">Processor</span><b id="processor">Starting…</b></span><span class="footer-privacy"><svg><use href="#lock"/></svg>No photo uploads</span><span class="edition">FIELD INSTRUMENTS <i>/</i> FT–01</span></footer>
 </main>
-<dialog id="guide" aria-labelledby="guideTitle"><div class="dialoghead"><span class="eyebrow">FIELDTONE / MANUAL</span><button class="icon-btn" id="guideClose" aria-label="Close field guide"><svg><use href="#cross"/></svg></button></div><h2 id="guideTitle">Field guide.</h2><h3>Capture a frame</h3><p>On a phone, <strong>Take photo</strong> asks the browser for the rear camera. Some browsers show a file picker instead. <strong>Open image</strong> lets you select a photo from your library.</p><h3>Develop and compare</h3><p>Pick a film stock and adjust its intensity. Drag the divider to compare; tap <strong>Split view</strong> to see the whole edit. Export always saves the edited frame, not the comparison.</p><h3>Where the pixels go</h3><p>The site serves only the app files. A WebGL shader processes the pixels in your browser, or JavaScript on the CPU does the work if WebGL is unavailable. A WebGL label identifies the API, not proof of a physical GPU.</p><p>Frames are fitted to a maximum of 2,048 pixels on the long edge. Export creates a local PNG; your original file is never changed. Reloading the page clears your edit.</p></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="dialoghead"><span class="eyebrow">FIELDTONE / MANUAL</span><button class="icon-btn" id="guideClose" aria-label="Close field guide"><svg><use href="#cross"/></svg></button></div><h2 id="guideTitle">Field guide.</h2><h3>Capture a frame</h3><p>On a phone, <strong>Take photo</strong> asks the browser for the rear camera. Some browsers show a file picker instead. <strong>Open image</strong> lets you select a photo from your library.</p><h3>Develop and compare</h3><p>Pick a film stock and adjust its intensity. Drag the divider to compare; tap <strong>Split view</strong> to see the whole edit. Export always saves the edited frame, not the comparison.</p><h3>Make a portrait cutout</h3><p>Select <strong>Portrait cutout</strong>. BodyPix, a trained neural network, estimates which pixels belong to people. The app downloads the model when you first use this tool and runs it locally via WebGL or CPU. Select <strong>Transparent</strong> for a PNG cutout, or pick a matte color. Try a close, well-lit portrait; fine hair and busy backgrounds can be tricky. This is not a general object remover.</p><h3>Where the pixels go</h3><p>The site serves only the app files. A WebGL shader processes the pixels in your browser, or JavaScript on the CPU does the work if WebGL is unavailable. A WebGL label identifies the API, not proof of a physical GPU.</p><p>Frames are fitted to a maximum of 2,048 pixels on the long edge. Export creates a local PNG; your original file is never changed. Reloading the page clears your edit.</p></dialog>
 </body></html>

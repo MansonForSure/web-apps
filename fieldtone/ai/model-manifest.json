@@ -1,0 +1,19 @@
+{
+  "name": "BodyPix v2 MobileNetV1 0.50, stride 16, quantBytes 2",
+  "license": "Apache-2.0",
+  "upstream": "https://github.com/tensorflow/tfjs-models/tree/master/body-pix",
+  "files": [
+    {
+      "path": "model-stride16.json",
+      "url": "https://storage.googleapis.com/tfjs-models/savedmodel/bodypix/mobilenet/quant2/050/model-stride16.json",
+      "bytes": 59289,
+      "sha256": "9312e01620959a6a68968748d9016f5aa5bc15a1db045a7f8fb977ef3e557589"
+    },
+    {
+      "path": "group1-shard1of1.bin",
+      "url": "https://storage.googleapis.com/tfjs-models/savedmodel/bodypix/mobilenet/quant2/050/group1-shard1of1.bin",
+      "bytes": 1209920,
+      "sha256": "76c2be65c09e953a1c6334cd122c3219c60dae9d66d62d575e2599a5b317ebe9"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "model": "BodyPix v2 MobileNetV1 0.50, stride 16, quantBytes 2",
+  "rawModelBytes": 1269209,
+  "runtimeIO": "Same-origin ES-module imports only. tf.io.fromMemory; connect-src none.",
+  "toolFirstUseBytes": 2530576,
+  "files": [
+    {
+      "path": "inference.js",
+      "bytes": 2776,
+      "gzipBytes": 1272,
+      "brotliBytes": 1006,
+      "sha256": "8e2e4bd24fded8642255da38fa7e88f4ce06032b0fc19890c7c0e114a9c5e9c7"
+    },
+    {
+      "path": "runtime.js",
+      "bytes": 858943,
+      "gzipBytes": 222960,
+      "brotliBytes": 174205,
+      "sha256": "a3a4aec3a6c0e66564d69c2de8e1c5d64e167fcc6e3f1b146d164029812414a8"
+    },
+    {
+      "path": "model.js",
+      "bytes": 1668857,
+      "gzipBytes": 1207476,
+      "brotliBytes": 1195477,
+      "sha256": "7f70fb94f89e166de6a2b1ea2b645929d1a469f1608cb75fd34989112cfa339c"
+    },
+    {
+      "path": "runtime.js.LEGAL.txt",
+      "bytes": 58085,
+      "gzipBytes": 5586,
+      "brotliBytes": 4836,
+      "sha256": "faa37f352d658b456b427b26a81156b4c51cdec31136d0dbe12d32a2682020e8"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@tensorflow-models/body-pix",
+      "version": "2.2.1",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/@tensorflow-models/body-pix/v/2.2.1"
+    },
+    {
+      "name": "@tensorflow/tfjs-backend-cpu",
+      "version": "4.22.0",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/@tensorflow/tfjs-backend-cpu/v/4.22.0"
+    },
+    {
+      "name": "@tensorflow/tfjs-backend-webgl",
+      "version": "4.22.0",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/@tensorflow/tfjs-backend-webgl/v/4.22.0"
+    },
+    {
+      "name": "@tensorflow/tfjs-converter",
+      "version": "4.22.0",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/@tensorflow/tfjs-converter/v/4.22.0"
+    },
+    {
+      "name": "@tensorflow/tfjs-core",
+      "version": "4.22.0",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/@tensorflow/tfjs-core/v/4.22.0"
+    },
+    {
+      "name": "long",
+      "version": "4.0.0",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/long/v/4.0.0",
+      "licenseFiles": [
+        "licenses/long-LICENSE"
+      ]
+    },
+    {
+      "name": "node-fetch",
+      "version": "2.6.13",
+      "license": "MIT",
+      "source": "https://www.npmjs.com/package/node-fetch/v/2.6.13",
+      "licenseFiles": [
+        "licenses/node-fetch-LICENSE.md"
+      ]
+    },
+    {
+      "name": "seedrandom",
+      "version": "3.0.5",
+      "license": "MIT",
+      "source": "https://www.npmjs.com/package/seedrandom/v/3.0.5",
+      "licenseFiles": [
+        "licenses/seedrandom-MIT.txt",
+        "licenses/seedrandom-Alea-MIT.txt"
+      ]
+    }
+  ]
+}
