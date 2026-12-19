@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0c0c" />
+    <title>Voxshift — Live Voice Changer</title>
+    <meta
+      name="description"
+      content="Change your voice in real time with six voice effects and live pitch and tone controls. Audio stays on your device."
+    />
+    <link rel="icon" href="./assets/icon.png" />
+    <link rel="apple-touch-icon" href="./assets/icon.png" />
+    <link rel="preload" as="font" href="./assets/space.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./pitch.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./assets/mark.svg" width="42" height="40" alt="" />
+        <h1>Voxshift</h1>
+      </div>
+      <span class="subtitle">Live voice changer</span>
+      <div class="tools">
+        <button id="settings" class="capsule" aria-haspopup="dialog">
+          <svg><use href="./assets/icons.svg#settings-2" /></svg>Audio setup
+        </button>
+        <button id="guide" class="iconButton" aria-label="How to use Voxshift" aria-haspopup="dialog">
+          <svg><use href="./assets/icons.svg#circle-question-mark" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="screen" aria-label="Live voice monitor">
+        <div class="readouts">
+          <span id="state" role="status"><i></i><span id="status">Standby</span></span
+          ><span class="clock"
+            ><svg><use href="./assets/icons.svg#clock-3" /></svg><span id="timer">00:00</span></span
+          >
+        </div>
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <button id="start">
+          <svg><use id="actionIcon" href="./assets/icons.svg#mic" /></svg
+          ><span id="action">Start mic</span>
+        </button>
+      </section>
+      <div id="notice" role="alert" hidden></div>
+      <section class="voices" aria-labelledby="presets">
+        <div class="sectionTitle">
+          <h2 id="presets">Voice presets</h2>
+          <button id="original" role="switch" aria-checked="false">
+            Original voice<span class="switch"></span>
+          </button>
+        </div>
+        <div id="bank" role="group" aria-label="Choose a voice"></div>
+      </section>
+      <section class="tune" aria-labelledby="fine">
+        <div class="sectionTitle">
+          <h2 id="fine">Fine-tune</h2>
+          <button id="reset">
+            <svg><use href="./assets/icons.svg#rotate-ccw" /></svg>Reset
+          </button>
+        </div>
+        <div class="controls">
+          <div class="fader">
+            <label for="pitch"
+              ><svg><use href="./assets/icons.svg#activity" /></svg>Pitch<output
+                id="pitchValue"
+                for="pitch"
+                >+5 st</output
+              ></label
+            >
+            <input id="pitch" type="range" min="-12" max="12" step="1" value="5" />
+            <div class="ends"><span>Lower</span><span>Higher</span></div>
+          </div>
+          <div class="fader">
+            <label for="tone"
+              ><svg><use href="./assets/icons.svg#waves" /></svg>Tone<output id="toneValue" for="tone"
+                >+3</output
+              ></label
+            >
+            <input id="tone" type="range" min="-10" max="10" step="1" value="3" />
+            <div class="ends"><span>Dark</span><span>Bright</span></div>
+          </div>
+          <div class="fader">
+            <label for="volume"
+              ><svg><use href="./assets/icons.svg#volume-2" /></svg>Output volume<output
+                id="volumeValue"
+                for="volume"
+                >25%</output
+              ></label
+            >
+            <input id="volume" type="range" min="0" max="100" step="1" value="25" />
+            <div class="ends"><span>0%</span><span>100%</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        ><svg><use href="./assets/icons.svg#shield-check" /></svg>On-device processing</span
+      ><span
+        ><svg><use href="./assets/icons.svg#headphones" /></svg>Use headphones or keep speaker volume low
+        to avoid feedback.</span
+      >
+    </footer>
+    <dialog id="devices" aria-labelledby="deviceHeading">
+      <form method="dialog">
+        <h2 id="deviceHeading">Audio setup</h2>
+        <button class="iconButton" aria-label="Close">
+          <svg><use href="./assets/icons.svg#x" /></svg>
+        </button>
+      </form>
+      <label for="input">Microphone</label
+      ><select id="input">
+        <option value="">System default</option>
+      </select>
+      <p id="sourceNote">Start the mic to see available devices.</p>
+      <label for="output">Playback</label
+      ><select id="output">
+        <option value="">System default</option>
+      </select>
+      <p id="sinkNote"></p>
+      <p class="routeHelp">
+        <strong>AirPods and iPhone</strong>Connect AirPods before starting. To use your phone speaker,
+        choose iPhone in Control Center’s audio output menu. iOS may switch the mic too. If necessary,
+        disconnect Bluetooth and use the built-in mic and speaker.
+      </p>
+      <div id="routeError" role="alert" hidden></div>
+      <button class="done" id="apply">Done</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpHeading">
+      <form method="dialog">
+        <h2 id="helpHeading">How to use Voxshift</h2>
+        <button class="iconButton" aria-label="Close">
+          <svg><use href="./assets/icons.svg#x" /></svg>
+        </button>
+      </form>
+      <p>
+        <strong>1. Turn down your speaker.</strong>Keep your mic away from the speaker. If you hear
+        feedback, tap Stop mic or use headphones.
+      </p>
+      <p>
+        <strong>2. Choose a voice and tap Start mic.</strong>Allow microphone access. Talk normally to
+        hear the result. Pick Female for a higher, brighter voice, or Male for a lower, darker voice. The
+        character effects are stylized, not celebrity clones.
+      </p>
+      <p>
+        <strong>3. Adjust as you speak.</strong>Pitch moves in semitones (st). Tone changes brightness.
+        Switch on Original voice to compare. Bluetooth can add delay.
+      </p>
+      <p class="routeHelp">
+        Nothing is recorded or uploaded. Switching apps or locking the screen stops your mic.
+      </p>
+      <form method="dialog"><button class="done">Got it</button></form>
+    </dialog>
+    <noscript>Enable JavaScript to use the live voice changer.</noscript>
+  </body>
+</html>
